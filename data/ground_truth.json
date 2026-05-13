@@ -1,0 +1,17 @@
+{
+  "description": "Per-query relevant document indices (0-based) matching the order of documents in data/sample_documents.txt.",
+  "queries": [
+    {
+      "query": "How should we operate the Kubernetes control plane during regional failures while keeping RPO under one hour and avoiding split-brain on databases?",
+      "relevant_doc_ids": [0, 3, 4]
+    },
+    {
+      "query": "What layered controls at the edge protect burst traffic without degrading GPU inference tail latency?",
+      "relevant_doc_ids": [2, 5, 9]
+    },
+    {
+      "query": "How do GitOps promotion strategies with canaries interact with synchronous replication for stateful stores?",
+      "relevant_doc_ids": [11, 3, 13]
+    }
+  ]
+}

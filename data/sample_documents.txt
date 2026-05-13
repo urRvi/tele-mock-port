@@ -1,0 +1,46 @@
+# Synthetic technical corpus for retrieval benchmarking (not production advice).
+
+Document 1: Kubernetes Control Plane and Autoscaling
+The control plane schedules workloads across nodes using etcd-backed state. The Horizontal Pod Autoscaler reacts to CPU, memory, and custom metrics from the metrics server. During regional degradation, operators pin critical controllers, throttle admission, and shift traffic using topology spread constraints. Capacity plans include burst headroom for holiday traffic and node-pool warm pools.
+
+Document 2: Redis Caching and Hot Key Mitigation
+Redis is deployed as a cache-aside layer with TTL policies and probabilistic early expiration to smooth thundering herds. Hot keys are detected via latency spikes and shard hot partitions using client-side hashtags. Serialization uses compact payloads; large values are chunked to reduce network amplification. Cache stampede risk is reduced with single-flight coordination in the application tier.
+
+Document 3: Load Balancing and Edge Traffic Shaping
+Global load balancers steer users to the nearest healthy region using DNS health checks and anycast edges. Layer-7 rules enforce path-based routing, sticky sessions where required, and circuit breaking for unhealthy origins. Burst traffic is shaped with token buckets at the edge and coordinated retry budgets to protect upstream databases from retry storms.
+
+Document 4: Database Replication and Consistency Modes
+PostgreSQL synchronous replication is used for finance-adjacent workloads where commit visibility must survive AZ failure. Asynchronous replicas serve read scaling with bounded staleness SLAs. Split-brain risk is mitigated with quorum-aware failover managers and fencing tokens for writers. Vacuum and autovacuum tuning prevents bloat under write-heavy bursts.
+
+Document 5: Disaster Recovery Objectives and Backups
+Recovery objectives are expressed as RPO and RTO per tier. Immutable backups land in object storage with versioning and legal hold for audit. Quarterly restore drills validate checksums and time-to-mount. Cross-region replication trades cost for resilience; smaller services may rely on rebuild-from-git with state restored from backups.
+
+Document 6: Observability Stack and SLOs
+Prometheus scrapes service metrics while Grafana dashboards visualize SLIs against SLO error budgets. OpenTelemetry traces stitch requests across microservices. Alert routing uses severity-based paging with runbooks linked from annotations. Burn-rate alerts catch fast SLO violations; slow burns route to weekly reliability reviews.
+
+Document 7: API Gateways, Rate Limiting, and Abuse Controls
+The API gateway terminates TLS, validates JWTs, and applies per-tenant quotas. Rate limits combine fixed windows with leaky buckets for burst tolerance. Bot traffic is challenged with proof-of-work only when anomaly scores exceed thresholds. JWKS rotation is automated with overlap windows to avoid hard outages.
+
+Document 8: TLS Lifecycle and Certificate Hygiene
+Certificates are short-lived and renewed via ACME with staging validation before production cutover. Cipher suites are restricted to modern AEAD choices. Mutual TLS protects east-west traffic between services via a mesh control plane. Compromise response includes rapid revocation and forced client refresh using rotated trust bundles.
+
+Document 9: Kafka Pipelines and Backpressure
+Kafka partitions are sized for producer parallelism and consumer fan-out. Producers enable idempotence and transactions where exactly-once semantics matter. Consumers commit offsets after side effects complete to avoid ghost messages. Backpressure surfaces as consumer lag alerts and autoscaling of consumer groups.
+
+Document 10: GPU Inference Serving and Tail Latency
+Model servers batch requests dynamically to improve throughput while capping batch wait with deadlines. Mixed precision kernels reduce memory bandwidth pressure. Autoscaling uses GPU utilization and queue depth signals rather than CPU alone. Tail latency is tracked at p99.9 for latency-sensitive inference paths.
+
+Document 11: Distributed Systems Timeouts and Cascades
+Every hop declares budgets derived from end-to-end deadlines. Retries use jittered exponential backoff with caps. Bulkheads isolate thread pools so one dependency cannot exhaust shared pools. Chaos experiments periodically validate failure containment assumptions documented in architecture decision records.
+
+Document 12: GitOps with Argo CD and Progressive Delivery
+Argo CD reconciles cluster state from Git with policy checks and signed commits. Progressive delivery uses canary analysis backed by metrics gates. Rollbacks are one-click and auditable. Secrets are injected from external secret stores rather than committed plaintext, with rotation hooks wired into pipelines.
+
+Document 13: Authentication, OAuth2, and RBAC
+User authentication delegates to an OAuth2/OIDC provider with PKCE for public clients. RBAC maps roles to fine-grained permissions evaluated at the API layer. Service accounts use short-lived tokens minted by workload identity. Session fixation and replay are mitigated with rotating refresh tokens and device binding where supported.
+
+Document 14: CI/CD Pipelines and Supply Chain Controls
+Build pipelines produce SBOMs, sign artifacts, and verify provenance before promotion. Static analysis and dependency scanning gate merges on severity thresholds. Deployment windows respect regional maintenance policies. Emergency bypass requires dual approval with post-incident review.
+
+Document 15: Horizontal vs Vertical Scaling Tradeoffs
+Stateless services prefer horizontal scaling behind autoscalers; stateful stores often scale vertically first due to replication complexity. Connection pools must be resized when replica counts change to avoid thundering herds on databases. Cost models compare reserved capacity against on-demand burst pricing.
